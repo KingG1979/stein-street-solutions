@@ -1,72 +1,1867 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Stein Street Solutions</title>
-    <meta
-      name="description"
-      content="Stein Street Solutions is an independent app studio building practical software projects including Rastfuchs and Creeds, Confessions and Catechism Research."
-    />
-    <meta property="og:title" content="Stein Street Solutions" />
-    <meta
-      property="og:description"
-      content="An independent app studio for practical tools, research software, and future digital projects."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://steinstreetsolutions.com" />
-    <meta name="theme-color" content="#111827" />
-    <link rel="canonical" href="https://steinstreetsolutions.com" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <main class="site-shell">
-      <nav class="nav" aria-label="Primary navigation">
-        <a class="brand" href="/" aria-label="Stein Street Solutions home">
-          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M8 36L24 8l16 28H8Z" />
-            <path d="M18 28h12" />
-            <path d="M21 22h6" />
-          </svg>
-          <span>Stein Street Solutions</span>
-        </a>
-        <a class="nav-link" href="mailto:grantandsteffi@gmail.com">Contact</a>
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stein Street Solutions — App Studio from Heidenau, Germany</title>
+
+  <meta property="og:title" content="Stein Street Solutions" />
+  <meta property="og:description" content="An independent app studio building products that matter — the home of CCCR (theology research) and Rastfuchs (German family travel), with more on the way." />
+  <meta name="description" content="Stein Street Solutions is the studio behind CCCR and Rastfuchs. We design and ship thoughtful web and mobile apps from Heidenau, Germany." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/sss-logo-full.jpg" />
+  <meta name="theme-color" content="#0e0d0a" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root, [data-theme="dark"] {
+      --color-bg:               #0e0d0a;
+      --color-surface:          #161510;
+      --color-surface-2:        #1e1c14;
+      --color-surface-offset:   #1a1810;
+      --color-border:           #2c2a1e;
+      --color-text:             #e8e3d2;
+      --color-text-muted:       #9a9280;
+      --color-text-faint:       #4a4838;
+      --color-text-inverse:     #0e0d0a;
+      --color-accent:           #c9a227;
+      --color-accent-hover:     #e0b830;
+      --color-accent-surface:   #2a2210;
+      --color-success:          #3a8a4a;
+      --color-error:            #c44040;
+
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body:    'Cabinet Grotesk', 'Helvetica Neue', sans-serif;
+
+      --text-xs:   clamp(0.75rem,  0.7rem  + 0.25vw, 0.875rem);
+      --text-sm:   clamp(0.875rem, 0.8rem  + 0.35vw, 1rem);
+      --text-base: clamp(1rem,     0.95rem + 0.25vw, 1.125rem);
+      --text-lg:   clamp(1.125rem, 1rem    + 0.75vw, 1.5rem);
+      --text-xl:   clamp(1.5rem,   1.2rem  + 1.25vw, 2.25rem);
+      --text-2xl:  clamp(2rem,     1.2rem  + 2.5vw,  3.5rem);
+      --text-3xl:  clamp(2.5rem,   1rem    + 4vw,    5rem);
+
+      --space-1: 0.25rem;  --space-2: 0.5rem;   --space-3: 0.75rem;
+      --space-4: 1rem;     --space-5: 1.25rem;  --space-6: 1.5rem;
+      --space-8: 2rem;     --space-10: 2.5rem;  --space-12: 3rem;
+      --space-16: 4rem;    --space-20: 5rem;    --space-24: 6rem;
+
+      --radius-sm:   0.375rem;
+      --radius-md:   0.5rem;
+      --radius-lg:   0.875rem;
+      --radius-xl:   1.25rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.5);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,0.65);
+
+      --content-default: 1080px;
+      --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --color-bg:               #f7f5f0;
+      --color-surface:          #f0ede6;
+      --color-surface-2:        #e8e4db;
+      --color-surface-offset:   #e2ddd3;
+      --color-border:           #cdc8bc;
+      --color-text:             #1a1710;
+      --color-text-muted:       #6a6450;
+      --color-text-faint:       #b0a890;
+      --color-text-inverse:     #f7f5f0;
+      --color-accent:           #9c7a18;
+      --color-accent-hover:     #7e6010;
+      --color-accent-surface:   #f0e4c0;
+      --color-success:          #2a7a3a;
+      --color-error:            #b03030;
+
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.09);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,0.13);
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+    body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      background: var(--color-bg);
+      min-height: 100dvh;
+      line-height: 1.65;
+    }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { text-wrap: balance; line-height: 1.1; }
+    p, li { text-wrap: pretty; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; background: none; border: none; font: inherit; color: inherit; }
+    ul { list-style: none; }
+    a, button, [role="button"] {
+      transition: color var(--transition), background var(--transition),
+        border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-4);
+      z-index: 200;
+      padding: 0.6em 1.2em;
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: var(--text-sm);
+      border-radius: var(--radius-md);
+    }
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .container {
+      max-width: var(--content-default);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+    .section-pad { padding: clamp(var(--space-12), 8vw, var(--space-24)) 0; }
+
+    /* ============================================================
+       HEADER / NAV
+    ============================================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--color-border);
+      background: color-mix(in oklab, var(--color-bg) 85%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: var(--space-6);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: var(--text-base);
+      letter-spacing: 0.005em;
+      color: var(--color-text);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: color .2s ease;
+    }
+    .logo em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+    .logo:hover { color: var(--color-accent); }
+    .logo svg { flex-shrink: 0; display: inline-block; }
+    .logo-mark {
+      width: 32px; height: 32px;
+      flex-shrink: 0;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* Desktop nav */
+    .nav-links {
+      display: flex;
+      gap: var(--space-8);
+    }
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a:hover { color: var(--color-text); }
+    .nav-links a.active {
+      color: var(--color-accent);
+    }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-muted);
+    }
+    .theme-toggle:hover { background: var(--color-surface); color: var(--color-text); }
+
+    .btn-nav {
+      padding: 0.45em 1.1em;
+      border-radius: var(--radius-full);
+      background: var(--color-text);
+      color: var(--color-bg);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { background: var(--color-accent); }
+
+    /* Hamburger button */
+    .hamburger {
+      display: none;
+      width: 36px;
+      height: 36px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+    }
+    .hamburger:hover { background: var(--color-surface); color: var(--color-text); }
+    .hamburger svg { display: inline-block; }
+    .hamburger .icon-close { display: none; }
+    .hamburger[aria-expanded="true"] .icon-open  { display: none; }
+    .hamburger[aria-expanded="true"] .icon-close { display: block; }
+
+    /* Mobile overlay */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      z-index: 99;
+      background: var(--color-bg);
+      border-top: 1px solid var(--color-border);
+      padding: var(--space-8) var(--space-6);
+      flex-direction: column;
+      gap: var(--space-2);
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .mobile-nav.open {
+      display: flex;
+      opacity: 1;
+      transform: none;
+    }
+    .mobile-nav a {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      color: var(--color-text);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .mobile-nav a:hover, .mobile-nav a.active {
+      color: var(--color-accent);
+    }
+    .mobile-nav .mobile-cta {
+      margin-top: var(--space-4);
+      text-align: center;
+      padding: 0.7em 1.5em;
+      border-radius: var(--radius-full);
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: var(--text-sm);
+      border: none;
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      padding: clamp(var(--space-16), 10vw, 7rem) 0 clamp(var(--space-12), 7vw, var(--space-20));
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-6);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      color: var(--color-text);
+      max-width: 18ch;
+      margin-bottom: var(--space-8);
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--color-accent);
+    }
+    .hero-sub {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      max-width: 50ch;
+      line-height: 1.65;
+      margin-bottom: var(--space-10);
+    }
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.7em 1.5em;
+      border-radius: var(--radius-full);
+      background: var(--color-accent);
+      color: #fff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: 2px solid var(--color-accent);
+    }
+    .btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.7em 1.5em;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--color-text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border: 2px solid var(--color-border);
+    }
+    .btn-outline:hover { border-color: var(--color-text-muted); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+      margin-top: var(--space-16);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-border);
+    }
+    .stat-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--color-text);
+    }
+    .stat-label {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       SECTION HEADER
+    ============================================================ */
+    .sec-label {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-3);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: -0.01em;
+      color: var(--color-text);
+      margin-bottom: var(--space-4);
+    }
+    .sec-sub {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      max-width: 56ch;
+      line-height: 1.75;
+      margin-bottom: var(--space-12);
+    }
+
+    /* ============================================================
+       APPS
+    ============================================================ */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-6);
+    }
+    .app-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .app-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+    .app-visual {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-visual.cccr {
+      background: linear-gradient(135deg, #140826 0%, #2a1245 45%, #1e1535 100%);
+    }
+    .app-visual.rastfuchs {
+      background: linear-gradient(135deg, #071a05 0%, #123510 50%, #0e2a0c 100%);
+    }
+    .app-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+    }
+    .app-visual::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+    }
+    .cccr::after    { background: #7b45e8; top: -40px; right: -40px; }
+    .rastfuchs::after { background: #30c87a; bottom: -40px; left: -40px; }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(4px);
+    }
+
+    .app-body { padding: var(--space-6); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22em 0.7em;
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .badge-live   { background: #2a2210; color: var(--color-accent); border: 1px solid var(--color-accent); }
+    [data-theme="light"] .badge-live { background: #f0e4c0; color: #7a5c10; border-color: #c9a227; }
+
+    .app-name {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0;
+      margin-bottom: var(--space-2);
+    }
+    .app-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      margin-bottom: var(--space-5);
+      max-width: 100%;
+    }
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-5);
+    }
+    .tag {
+      padding: 0.2em 0.65em;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-2);
+      border: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+    .app-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--color-accent);
+      border-bottom: 1.5px solid transparent;
+      padding-bottom: 1px;
+    }
+    .app-link:hover { border-bottom-color: var(--color-accent); }
+
+    .inline-link {
+      color: var(--color-accent);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in oklab, var(--color-accent) 35%, transparent);
+      transition: border-color .2s ease;
+    }
+    .inline-link:hover { border-bottom-color: var(--color-accent); }
+
+    /* ============================================================
+       APP DETAIL (HUB SECTIONS)
+    ============================================================ */
+    .app-detail {
+      padding-block: clamp(var(--space-16), 7vw, var(--space-20));
+      border-top: 1px solid var(--color-border);
+    }
+    .app-detail-grid {
+      display: grid;
+      gap: clamp(var(--space-6), 4vw, var(--space-12));
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px) {
+      .app-detail-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    .app-detail-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+    .app-detail-head .badge { margin-bottom: 0; }
+    .app-detail h2 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 1.4rem + 1.6vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: var(--space-3);
+      letter-spacing: -0.005em;
+    }
+    .app-detail .lede {
+      font-size: var(--text-lg);
+      color: var(--color-text);
+      line-height: 1.55;
+      margin-bottom: var(--space-5);
+      max-width: 50ch;
+    }
+    .app-detail .body p {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      margin-bottom: var(--space-4);
+      max-width: 56ch;
+    }
+    .app-detail .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+    .app-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    @media (min-width: 480px) {
+      .app-meta { grid-template-columns: repeat(2, 1fr); }
+    }
+    .app-meta dt {
+      font-size: var(--text-xs);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 4px;
+    }
+    .app-meta dd {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--text-base);
+      color: var(--color-text);
+      margin: 0;
+    }
+    .app-detail-aside {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .feature-list li {
+      position: relative;
+      padding-left: var(--space-6);
+      font-size: var(--text-sm);
+      color: var(--color-text);
+      line-height: 1.65;
+      margin-bottom: var(--space-3);
+    }
+    .feature-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 14px; height: 2px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+    .feature-list li strong { color: var(--color-text); font-weight: 600; }
+
+    /* ============================================================
+       STUDIO / PRESS
+    ============================================================ */
+    .studio-grid {
+      display: grid;
+      gap: var(--space-6);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px) {
+      .studio-grid { grid-template-columns: 1.05fr .95fr; }
+    }
+    .studio-card {
+      padding: var(--space-8);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+    }
+    .studio-card h3 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-4);
+    }
+    .factsheet { list-style: none; padding: 0; margin: 0; }
+    .factsheet li {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: var(--space-4);
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    .factsheet li:last-child { border-bottom: 0; }
+    .factsheet .k {
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      align-self: center;
+    }
+    .factsheet .v { color: var(--color-text); }
+    .factsheet .v a { color: var(--color-accent); }
+    .factsheet .v a:hover { text-decoration: underline; }
+
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-5);
+    }
+    .download-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: 999px;
+      font-size: var(--text-xs);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--color-text);
+      background: var(--color-bg);
+      transition: border-color .2s, color .2s, transform .15s;
+    }
+    .download-chip:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      transform: translateY(-1px);
+    }
+    .logo-preview-row {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      align-items: center;
+    }
+    .logo-chip {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+    .logo-chip.dark { background: #0a0907; }
+    .logo-chip.light { background: #f7f5f0; }
+    .logo-chip img { width: 80%; height: 80%; object-fit: contain; }
+
+    /* ============================================================
+       VALUES
+    ============================================================ */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: var(--space-4);
+    }
+    .value-card {
+      padding: var(--space-6);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+    }
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--color-accent-surface);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+    }
+    .value-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-text);
+      margin-bottom: var(--space-2);
+    }
+    .value-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      max-width: 100%;
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    .about-block {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+    }
+    .about-text {
+      padding: clamp(var(--space-10), 5vw, var(--space-16));
+    }
+    .about-text p {
+      font-size: var(--text-base);
+      color: var(--color-text-muted);
+      line-height: 1.8;
+      max-width: 52ch;
+      margin-bottom: var(--space-5);
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-aside {
+      background: #0a0907;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-10);
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+    }
+    .about-aside::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(201, 162, 39, 0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    [data-theme="light"] .about-aside { background: #0e0d0a; }
+    .about-logo-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      user-select: none;
+      filter: drop-shadow(0 18px 42px rgba(201, 162, 39, 0.18));
+    }
+    .about-location {
+      position: relative;
+      z-index: 1;
+      margin-top: var(--space-6);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    /* ============================================================
+       CONTACT FORM
+    ============================================================ */
+    .contact-wrap { text-align: center; }
+
+    .contact-card {
+      display: block;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: clamp(var(--space-10), 6vw, var(--space-16)) clamp(var(--space-8), 5vw, var(--space-16));
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      text-align: left;
+    }
+    .contact-card .sec-title {
+      text-align: center;
+      margin-bottom: var(--space-2);
+    }
+    .contact-card .contact-sub {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-8);
+      max-width: 38ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .form-group {
+      margin-bottom: var(--space-5);
+    }
+    .form-group label {
+      display: block;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7em 0.9em;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      line-height: 1.6;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px var(--color-accent-surface);
+    }
+    .form-group input.invalid,
+    .form-group textarea.invalid {
+      border-color: var(--color-error);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .form-group .field-error {
+      font-size: var(--text-xs);
+      color: var(--color-error);
+      margin-top: var(--space-1);
+      min-height: 1.2em;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      width: 100%;
+      padding: 0.75em 1.5em;
+      border-radius: var(--radius-full);
+      background: var(--color-accent);
+      color: #fff;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: 2px solid var(--color-accent);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+    }
+    .btn-submit:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-submit .spinner {
+      display: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+    .btn-submit.loading .spinner { display: inline-block; }
+    .btn-submit.loading .btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success / error toast */
+    .form-toast {
+      margin-top: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+    .form-toast.show { display: block; }
+    .form-toast.success {
+      background: color-mix(in oklab, var(--color-success) 20%, var(--color-bg));
+      color: var(--color-success);
+      border: 1px solid var(--color-success);
+    }
+    .form-toast.error {
+      background: color-mix(in oklab, var(--color-error) 15%, var(--color-bg));
+      color: var(--color-error);
+      border: 1px solid var(--color-error);
+    }
+
+    .contact-fallback {
+      text-align: center;
+      margin-top: var(--space-6);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+    }
+    .contact-fallback a {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      padding: var(--space-10) 0;
+      border-top: 1px solid var(--color-border);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .footer-copy {
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+    }
+    .footer-links {
+      display: flex;
+      gap: var(--space-6);
+    }
+    .footer-links a {
+      font-size: var(--text-xs);
+      color: var(--color-text-faint);
+    }
+    .footer-links a:hover { color: var(--color-text-muted); }
+
+    /* ============================================================
+       SCROLL-TO-TOP
+    ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      z-index: 90;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background var(--transition);
+    }
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top:hover { background: var(--color-accent-hover); }
+
+    /* ============================================================
+       SCROLL ENTRANCE
+    ============================================================ */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1),
+                  transform 0.55s cubic-bezier(0.16,1,0.3,1);
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-aside { min-height: 180px; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-nav   { display: none; }
+      .hero h1   { max-width: none; }
+      .hero-stats { gap: var(--space-6); }
+      .form-row  { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://steinstreetsolutions.com/#org",
+        "name": "Stein Street Solutions",
+        "url": "https://steinstreetsolutions.com",
+        "logo": "https://steinstreetsolutions.com/assets/sss-logo-full.jpg",
+        "email": "info@steinstreetsolutions.com",
+        "description": "App studio from Heidenau, Germany. Home of CCCR and Rastfuchs.",
+        "foundingLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Heidenau",
+            "addressRegion": "Sachsen",
+            "addressCountry": "DE"
+          }
+        },
+        "sameAs": [
+          "https://ccc-study.org",
+          "https://rastfuchs-app.vercel.app"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ccc-study.org/#app",
+        "name": "CCCR",
+        "alternateName": "Christ Centered Critical Research",
+        "url": "https://ccc-study.org",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Theology research assistant — retrieval-augmented search across primary theological sources.",
+        "publisher": { "@id": "https://steinstreetsolutions.com/#org" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://rastfuchs-app.vercel.app/#app",
+        "name": "Rastfuchs",
+        "url": "https://rastfuchs-app.vercel.app",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "description": "1,800+ German Autobahn rest stops — find playgrounds, restrooms, food and family-friendly breaks on the road.",
+        "publisher": { "@id": "https://steinstreetsolutions.com/#org" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<!-- Skip link for accessibility -->
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+
+      <a href="#" class="logo" aria-label="Stein Street Solutions home">
+        <img class="logo-mark" src="assets/sss-logo-icon.png" alt="" width="32" height="32" decoding="async" />
+        <span>Stein <em>Street</em> Solutions</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" role="list" id="desktop-nav">
+          <li><a href="#apps" data-nav>Apps</a></li>
+          <li><a href="#about" data-nav>About</a></li>
+          <li><a href="#studio" data-nav>Studio</a></li>
+          <li><a href="#contact" data-nav>Contact</a></li>
+        </ul>
       </nav>
 
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Independent app studio</p>
-        <h1 id="hero-title">Practical software, built with care.</h1>
-        <p class="lead">
-          Stein Street Solutions is the umbrella for focused digital projects,
-          including Rastfuchs and Creeds, Confessions and Catechism Research.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://rastfuchs.de">Rastfuchs</a>
-          <a class="button secondary" href="https://ccc-study.org">CCCR</a>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <a href="#contact" class="btn-nav">Get in touch</a>
+        <!-- Hamburger (mobile only) -->
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile nav overlay -->
+<div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <a href="#apps" data-nav>Apps</a>
+  <a href="#about" data-nav>About</a>
+  <a href="#studio" data-nav>Studio</a>
+  <a href="#contact" data-nav>Contact</a>
+  <a href="#contact" class="mobile-cta">Get in touch</a>
+</div>
+
+<main id="main-content">
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-eyebrow">App Studio &middot; Heidenau, Germany</div>
+      <h1>Apps built for <em>real</em>&nbsp;people.</h1>
+      <p class="hero-sub">We design and ship thoughtful web and mobile apps — from theological research companions to German family road-trip tools. Small team, genuine products.</p>
+      <div class="hero-actions">
+        <a href="#apps" class="btn-primary">
+          See our apps
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#about" class="btn-outline">Our story</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="stat-num">2</span>
+          <span class="stat-label">Apps live</span>
         </div>
-      </section>
+        <div>
+          <span class="stat-num">1,800+</span>
+          <span class="stat-label">Autobahn stops indexed</span>
+        </div>
+        <div>
+          <span class="stat-num">AI-first</span>
+          <span class="stat-label">Development approach</span>
+        </div>
+        <div>
+          <span class="stat-num">Free</span>
+          <span class="stat-label">Core apps</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <section class="cards" aria-label="Projects">
-        <article class="card">
-          <p class="card-kicker">Mobile app</p>
-          <h2>Rastfuchs</h2>
-          <p>
-            A dedicated app project with a public web home for app store
-            support, privacy, and user-facing product information.
-          </p>
-          <a href="https://rastfuchs.de">Visit rastfuchs.de</a>
+  <!-- ============================================================
+       APPS
+  ============================================================ -->
+  <section id="apps" class="section-pad">
+    <div class="container">
+      <div class="sec-label">Products</div>
+      <h2 class="sec-title">What we're building</h2>
+      <p class="sec-sub">Every app starts with a real, personal need — something we or our family actually wanted to use. No filler, no fluff.</p>
+
+      <div class="apps-grid">
+        <article class="app-card fade-up">
+          <div class="app-visual cccr">
+            <div class="app-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <rect x="5" y="3" width="24" height="28" rx="3" stroke="rgba(255,255,255,0.75)" stroke-width="1.8"/>
+                <line x1="17" y1="9" x2="17" y2="25" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="11" y1="14" x2="23" y2="14" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="app-body">
+            <span class="badge badge-live">Live</span>
+            <h3 class="app-name">Confession &amp; Catechism Research</h3>
+            <p class="app-desc">A research companion for Christian theology — explore historical confessions, catechisms, and the Church Fathers. Powered by AI-assisted RAG search across primary sources.</p>
+            <div class="app-tags">
+              <span class="tag">Theology</span>
+              <span class="tag">AI Search</span>
+              <span class="tag">Church History</span>
+              <span class="tag">Web App</span>
+            </div>
+            <a href="#cccr" class="app-link">
+              More on CCCR
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
         </article>
 
-        <article class="card">
-          <p class="card-kicker">Research software</p>
+        <article class="app-card fade-up">
+          <div class="app-visual rastfuchs">
+            <div class="app-icon" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <path d="M17 3C11.48 3 7 7.48 7 13c0 8.25 10 21 10 21s10-12.75 10-21c0-5.52-4.48-10-10-10z" stroke="rgba(255,255,255,0.75)" stroke-width="1.8" fill="none"/>
+                <circle cx="17" cy="13" r="3.5" stroke="rgba(255,255,255,0.75)" stroke-width="1.8"/>
+              </svg>
+            </div>
+          </div>
+          <div class="app-body">
+            <span class="badge badge-live">Live</span>
+            <h3 class="app-name">Rastfuchs</h3>
+            <p class="app-desc">Find the best Autobahn rest stops for families — playgrounds, baby-changing facilities, kid menus, and reviews. Real data from 1,800+ stops across the German motorway network.</p>
+            <div class="app-tags">
+              <span class="tag">Germany</span>
+              <span class="tag">Family Travel</span>
+              <span class="tag">Autobahn</span>
+              <span class="tag">Maps</span>
+            </div>
+            <a href="#rastfuchs" class="app-link">
+              More on Rastfuchs
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APP DETAIL — CCCR
+  ============================================================ -->
+  <section id="cccr" class="app-detail">
+    <div class="container">
+      <div class="app-detail-grid">
+        <div class="fade-up">
+          <div class="app-detail-head">
+            <span class="badge badge-live">Live</span>
+            <span class="sec-label" style="margin:0">App 01</span>
+          </div>
           <h2>CCCR</h2>
-          <p>
-            Creeds, Confessions and Catechism Research remains available at its
-            dedicated canonical domain.
+          <p class="lede">Confession &amp; Catechism Research — a study companion for Christian theology.</p>
+          <div class="body">
+            <p>CCCR helps pastors, students, and curious readers explore the historical confessions, catechisms, and the writings of the Church Fathers without drowning in PDFs. Ask a question in plain English and CCCR retrieves the relevant passages from the primary sources, with citations you can verify yourself.</p>
+            <p>Built on a retrieval-augmented search layer over the Reformed and patristic canon, designed for people who care about getting the answer right.</p>
+          </div>
+          <div class="actions">
+            <a href="https://ccc-study.org" class="btn-primary" target="_blank" rel="noopener">
+              Open CCCR
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn-outline">Suggest a feature</a>
+          </div>
+        </div>
+        <aside class="app-detail-aside">
+          <dl class="app-meta">
+            <div><dt>Status</dt><dd>Live</dd></div>
+            <div><dt>Platform</dt><dd>Web</dd></div>
+            <div><dt>Domain</dt><dd>ccc-study.org</dd></div>
+            <div><dt>Pricing</dt><dd>Free</dd></div>
+          </dl>
+          <ul class="feature-list">
+            <li><strong>RAG-based search</strong> across confessions, catechisms, and the Church Fathers.</li>
+            <li><strong>Verified citations</strong> from primary sources — no hallucinated quotes.</li>
+            <li><strong>Side-by-side comparison</strong> of confessional texts on the same doctrine.</li>
+            <li><strong>Built for serious study</strong>, not entertainment — quiet UI, no ads.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APP DETAIL — RASTFUCHS
+  ============================================================ -->
+  <section id="rastfuchs" class="app-detail">
+    <div class="container">
+      <div class="app-detail-grid">
+        <div class="fade-up">
+          <div class="app-detail-head">
+            <span class="badge badge-live">Live</span>
+            <span class="sec-label" style="margin:0">App 02</span>
+          </div>
+          <h2>Rastfuchs</h2>
+          <p class="lede">The German Autobahn rest-stop guide — built for families who actually have to use them.</p>
+          <div class="body">
+            <p>Rastfuchs maps every Raststätte across the German motorway network with the details that matter on a long drive with kids: playgrounds, baby-changing rooms, kid-friendly menus, accessible toilets, and honest reviews. Filter by what you need, get there before the meltdown.</p>
+            <p>Over 1,800 stops indexed today. Originally built for our own family road trips — now public, free, and constantly being added to.</p>
+          </div>
+          <div class="actions">
+            <a href="https://rastfuchs-app.vercel.app" class="btn-primary" target="_blank" rel="noopener">
+              Open Rastfuchs
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#contact" class="btn-outline">Report a stop</a>
+          </div>
+        </div>
+        <aside class="app-detail-aside">
+          <dl class="app-meta">
+            <div><dt>Status</dt><dd>Live</dd></div>
+            <div><dt>Coverage</dt><dd>1,800+ stops</dd></div>
+            <div><dt>Platform</dt><dd>Web</dd></div>
+            <div><dt>Pricing</dt><dd>Free</dd></div>
+          </dl>
+          <ul class="feature-list">
+            <li><strong>Family filters</strong> — playgrounds, changing tables, kid menus, accessibility.</li>
+            <li><strong>Honest reviews</strong> from real travellers, not paid placements.</li>
+            <li><strong>Live coverage</strong> across the German Autobahn network.</li>
+            <li><strong>Mobile-first</strong> — designed to be useful one-handed at a service area.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APP DETAIL — WHAT'S NEXT
+  ============================================================ -->
+  <section id="whats-next" class="app-detail">
+    <div class="container">
+      <div class="app-detail-grid">
+        <div class="fade-up">
+          <div class="app-detail-head">
+            <span class="badge" style="background:var(--color-accent-surface);color:var(--color-accent);border:1px solid var(--color-accent)">In the works</span>
+            <span class="sec-label" style="margin:0">App 03+</span>
+          </div>
+          <h2>What's next.</h2>
+          <p class="lede">More apps are in the pipeline — each one solving a real problem we (or our family) actually have.</p>
+          <div class="body">
+            <p>Stein Street Solutions exists because building a single app is satisfying — but building a portfolio of small, sustainable products that genuinely help people is the goal. Every new project gets the same treatment: real need first, AI-assisted engineering, and a clean home page right here on the studio site.</p>
+            <p>Want to be the first to know when the next one ships? <a href="#contact" class="inline-link">Drop us a line</a>.</p>
+          </div>
+          <div class="actions">
+            <a href="#contact" class="btn-primary">
+              Stay in the loop
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+        <aside class="app-detail-aside">
+          <ul class="feature-list">
+            <li><strong>Studio-scale</strong> — small, focused tools you'll actually finish using.</li>
+            <li><strong>One studio</strong> — every app deploys independently but lives under the SSS brand.</li>
+            <li><strong>Built to last</strong> — we don't ship and abandon.</li>
+            <li><strong>Open feedback loop</strong> — every app links back here, every idea gets read.</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       VALUES
+  ============================================================ -->
+  <section class="section-pad" style="padding-top:0">
+    <div class="container">
+      <div class="values-grid">
+        <div class="value-card fade-up">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="value-title">AI-assisted development</div>
+          <p class="value-desc">Every app is built with AI handling the engineering. It lets a non-technical founder focus entirely on product vision and what actually matters to users.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <div class="value-title">Built to last</div>
+          <p class="value-desc">We don't chase trends. Each product solves a real, enduring problem — something people will still need in five years, not just something that's fashionable today.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="value-title">Community-first</div>
+          <p class="value-desc">Free core apps, honest monetization, no dark patterns. We build with real users from the start and stay close to feedback throughout.</p>
+        </div>
+        <div class="value-card fade-up">
+          <div class="value-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <div class="value-title">German roots, global reach</div>
+          <p class="value-desc">Based in Sachsen, built for the German market and beyond. Localisation, data privacy, and DSGVO compliance are first-class concerns — not afterthoughts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="sec-label">About</div>
+      <h2 class="sec-title">A studio from Sachsen</h2>
+      <div class="about-block">
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Stein Street Solutions is an independent app studio based in Heidenau, Saxony, Germany — the home of <a href="#cccr" class="inline-link">CCCR</a>, <a href="#rastfuchs" class="inline-link">Rastfuchs</a>, and the apps to come. We build software we'd actually want to use ourselves — tools for research, family life, and the everyday.</p>
+            <p>Our development process is unconventional: we rely heavily on AI to handle engineering, which lets a non-technical founder focus entirely on product vision, UX, and what genuinely matters to users.</p>
+            <p>What started as a hobby is becoming a serious effort to build useful, sustainable software. Each app is an honest attempt to solve something real — and to make something we're proud of.</p>
+            <p style="margin-top:var(--space-6)">
+              <a href="#apps" class="app-link" style="font-size:var(--text-base)">
+                See our apps
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </p>
+          </div>
+          <div class="about-aside">
+            <img class="about-logo-img" src="assets/sss-logo-full.jpg" alt="Stein Street Solutions logo" width="600" height="600" decoding="async" loading="lazy" />
+            <div class="about-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Heidenau, Sachsen, DE
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STUDIO (PRESS / FACTSHEET)
+  ============================================================ -->
+  <section id="studio" class="section-pad">
+    <div class="container">
+      <div class="sec-label">Studio</div>
+      <h2 class="sec-title">For press &amp; partners</h2>
+      <p class="sec-sub">A short factsheet, a clean logo download, and a direct line. If you're writing about us, integrating with one of our apps, or just want to know who's behind the road, start here.</p>
+
+      <div class="studio-grid" style="margin-top:var(--space-10)">
+        <div class="studio-card fade-up">
+          <h3>Factsheet</h3>
+          <ul class="factsheet">
+            <li><span class="k">Studio</span> <span class="v">Stein Street Solutions</span></li>
+            <li><span class="k">Founded</span> <span class="v">2025</span></li>
+            <li><span class="k">Based in</span> <span class="v">Heidenau, Saxony, Germany</span></li>
+            <li><span class="k">Founder</span> <span class="v">Independent founder, AI-assisted development</span></li>
+            <li><span class="k">Apps live</span> <span class="v"><a href="#cccr">CCCR</a> &middot; <a href="#rastfuchs">Rastfuchs</a></span></li>
+            <li><span class="k">Domain</span> <span class="v">steinstreetsolutions.com</span></li>
+            <li><span class="k">Email</span> <span class="v"><a href="mailto:info@steinstreetsolutions.com">info@steinstreetsolutions.com</a></span></li>
+            <li><span class="k">Press kit</span> <span class="v">See downloads →</span></li>
+          </ul>
+        </div>
+        <div class="studio-card fade-up">
+          <h3>Logo &amp; brand</h3>
+          <p style="font-size:var(--text-sm); color:var(--color-text-muted); line-height:1.7; margin-bottom:var(--space-4); max-width:42ch">
+            The Stein Street Solutions mark is a golden cobblestone road on a black field. Use the dark-background version by default. Don't recolor or stretch.
           </p>
-          <a href="https://ccc-study.org">Visit ccc-study.org</a>
-        </article>
-      </section>
-    </main>
-  </body>
+          <div class="logo-preview-row" aria-hidden="true">
+            <span class="logo-chip dark"><img src="assets/sss-logo-icon.png" alt="" /></span>
+            <span class="logo-chip light"><img src="assets/sss-logo-icon.png" alt="" /></span>
+            <span style="font-size:var(--text-xs); color:var(--color-text-muted); letter-spacing:.12em; text-transform:uppercase">Dark &amp; light</span>
+          </div>
+          <div class="download-row">
+            <a class="download-chip" href="assets/sss-logo-full.jpg" download>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v14M5 12l7 7 7-7M5 21h14"/></svg>
+              Wordmark (JPG)
+            </a>
+            <a class="download-chip" href="assets/sss-logo-icon.png" download>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v14M5 12l7 7 7-7M5 21h14"/></svg>
+              Icon (PNG)
+            </a>
+            <a class="download-chip" href="assets/apple-touch-icon.png" download>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v14M5 12l7 7 7-7M5 21h14"/></svg>
+              App icon 180px
+            </a>
+          </div>
+          <p style="font-size:var(--text-xs); color:var(--color-text-muted); margin-top:var(--space-5); letter-spacing:.06em">
+            Need vector / EPS / SVG? <a href="#contact" class="inline-link">Ask us</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="section-pad contact-wrap">
+    <div class="container">
+      <div class="contact-card">
+        <h2 class="sec-title">Say hello.</h2>
+        <p class="contact-sub">Have an idea, a question, or want to work together? Send us a message.</p>
+
+        <form id="contact-form" action="https://formsubmit.co/info@steinstreetsolutions.com" method="POST" novalidate>
+          <!-- FormSubmit config -->
+          <input type="hidden" name="_subject" value="New message from steinstreetsolutions.com" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="box" />
+          <input type="hidden" name="_next" value="" id="form-redirect" />
+          <!-- Honeypot -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+              <div class="field-error" id="name-error" role="alert"></div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+              <div class="field-error" id="email-error" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you're thinking..." required rows="5"></textarea>
+            <div class="field-error" id="message-error" role="alert"></div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <span class="btn-text">Send message</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+
+          <div class="form-toast" id="form-toast" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="contact-fallback">
+          Or email us directly at <a href="mailto:info@steinstreetsolutions.com">info@steinstreetsolutions.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-copy">&copy; 2026 Stein Street Solutions &middot; Heidenau, Germany</p>
+      <ul class="footer-links" role="list">
+        <li><a href="https://ccc-study.org" target="_blank" rel="noopener">ccc-study.org</a></li>
+        <li><a href="https://rastfuchs-app.vercel.app" target="_blank" rel="noopener">Rastfuchs</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="mailto:info@steinstreetsolutions.com">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" id="scroll-top" aria-label="Scroll to top">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function() {
+  'use strict';
+
+  // ── Theme toggle with localStorage ──────────────────────────
+  const themeBtn = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+  const stored = localStorage.getItem('sss-theme');
+  let theme = stored || 'dark';
+  root.setAttribute('data-theme', theme);
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e0d0a' : '#f7f5f0';
+
+  function setThemeIcon(t) {
+    if (!themeBtn) return;
+    themeBtn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'light' : 'dark') + ' mode');
+    themeBtn.innerHTML = t === 'light'
+      ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  }
+  setThemeIcon(theme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function() {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('sss-theme', theme);
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0e0d0a' : '#f7f5f0';
+      setThemeIcon(theme);
+    });
+  }
+
+  // ── Mobile hamburger menu ────────────────────────────────────
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+
+  function closeMobileMenu() {
+    mobileNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Open menu');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function() {
+      var isOpen = mobileNav.classList.contains('open');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        mobileNav.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Close menu');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    mobileNav.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', closeMobileMenu);
+    });
+  }
+
+  // ── Active nav state on scroll ────────────────────────────────
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('[data-nav]');
+
+  function updateActiveNav() {
+    var scrollY = window.scrollY + 120;
+    var current = '';
+
+    sections.forEach(function(section) {
+      var top = section.offsetTop;
+      var height = section.offsetHeight;
+      if (scrollY >= top && scrollY < top + height) {
+        current = section.id;
+      }
+    });
+
+    navLinks.forEach(function(link) {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // ── Scroll-to-top button ──────────────────────────────────────
+  var scrollBtn = document.getElementById('scroll-top');
+  function toggleScrollBtn() {
+    if (window.scrollY > 500) {
+      scrollBtn.classList.add('visible');
+    } else {
+      scrollBtn.classList.remove('visible');
+    }
+  }
+  window.addEventListener('scroll', toggleScrollBtn, { passive: true });
+  scrollBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── Scroll entrance animations ────────────────────────────────
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(function(el) { obs.observe(el); });
+
+  // ── Contact form validation + submission ──────────────────────
+  var form = document.getElementById('contact-form');
+  var toast = document.getElementById('form-toast');
+  var submitBtn = document.getElementById('submit-btn');
+
+  // Set the _next redirect to the current page
+  document.getElementById('form-redirect').value = window.location.href;
+
+  function showError(fieldId, msg) {
+    var input = document.getElementById(fieldId);
+    var err = document.getElementById(fieldId + '-error');
+    input.classList.add('invalid');
+    err.textContent = msg;
+  }
+  function clearError(fieldId) {
+    var input = document.getElementById(fieldId);
+    var err = document.getElementById(fieldId + '-error');
+    input.classList.remove('invalid');
+    err.textContent = '';
+  }
+  function clearAllErrors() {
+    ['name','email','message'].forEach(clearError);
+  }
+
+  // Clear errors on input
+  ['name','email','message'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() { clearError(id); });
+  });
+
+  function validateForm() {
+    var valid = true;
+    clearAllErrors();
+
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var message = document.getElementById('message').value.trim();
+
+    if (!name) { showError('name', 'Please enter your name.'); valid = false; }
+    if (!email) {
+      showError('email', 'Please enter your email.'); valid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showError('email', 'Please enter a valid email.'); valid = false;
+    }
+    if (!message) { showError('message', 'Please enter a message.'); valid = false; }
+
+    return valid;
+  }
+
+  function showToast(type, msg) {
+    toast.className = 'form-toast show ' + type;
+    toast.textContent = msg;
+  }
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      submitBtn.classList.add('loading');
+      submitBtn.disabled = true;
+      toast.className = 'form-toast';
+
+      var data = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      })
+      .then(function(res) {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        if (res.ok) {
+          showToast('success', 'Message sent — we\'ll be in touch soon.');
+          form.reset();
+        } else {
+          showToast('error', 'Something went wrong. Please try the email link below.');
+        }
+      })
+      .catch(function() {
+        submitBtn.classList.remove('loading');
+        submitBtn.disabled = false;
+        showToast('error', 'Network error. Please try the email link below.');
+      });
+    });
+  }
+
+  // ── Close mobile menu on resize to desktop ────────────────────
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 640 && mobileNav && mobileNav.classList.contains('open')) {
+      closeMobileMenu();
+    }
+  });
+
+})();
+</script>
+
+</body>
 </html>
